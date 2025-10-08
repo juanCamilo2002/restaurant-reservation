@@ -104,8 +104,8 @@ public class UserController {
     )
     @ApiResponse(responseCode = "204", description = "User deleted successfully")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable UUID id) {
+    public ResponseEntity<RestResponse<Void>> deleteUser(@PathVariable UUID id) {
         userService.deleteUser(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(RestResponse.success(null, "User deleted successfully"));
     }
 }

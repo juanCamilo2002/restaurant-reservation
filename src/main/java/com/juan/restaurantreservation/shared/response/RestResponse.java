@@ -24,7 +24,7 @@ public class RestResponse<T> {
     }
 
     public static <T> RestResponse<T> success(T data, String message) {
-        return  success(data, message, 200);
+        return success(data, message, 200);
     }
 
     public static <T> RestResponse<T> error(int status, String message, T details) {
